@@ -26,5 +26,5 @@ type NewOlElement() =
   override this.RenderAttributes(attributes: Dictionary<string, objnull>) =
     base.RenderAttributes attributes
     if this.Reversed.IsPresent then attributes["reversed"] <- true
-    if this.Start.HasValue then attributes["start"] <- this.Start.Value
+    match this.Start with NullV -> () | NonNullV value -> attributes["start"] <- value
     match this.Type with Null -> () | NonNull value -> attributes["type"] <- value

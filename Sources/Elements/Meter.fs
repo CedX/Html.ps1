@@ -37,9 +37,9 @@ type NewMeterElement() =
   /// Populates the specified attribute collection with the element attributes.
   override this.RenderAttributes(attributes: Dictionary<string, objnull>) =
     base.RenderAttributes attributes
-    if this.High.HasValue then attributes["high"] <- this.High.Value
-    if this.Low.HasValue then attributes["low"] <- this.Low.Value
-    if this.Max.HasValue then attributes["max"] <- this.Max.Value
-    if this.Min.HasValue then attributes["min"] <- this.Min.Value
-    if this.Optimum.HasValue then attributes["optimum"] <- this.Optimum.Value
-    if this.Value.HasValue then attributes["value"] <- this.Value.Value
+    match this.High with NullV -> () | NonNullV value -> attributes["high"] <- value
+    match this.Low with NullV -> () | NonNullV value -> attributes["low"] <- value
+    match this.Max with NullV -> () | NonNullV value -> attributes["max"] <- value
+    match this.Min with NullV -> () | NonNullV value -> attributes["min"] <- value
+    match this.Optimum with NullV -> () | NonNullV value -> attributes["optimum"] <- value
+    match this.Value with NullV -> () | NonNullV value -> attributes["value"] <- value

@@ -17,4 +17,4 @@ type NewLiElement() =
   /// Populates the specified attribute collection with the element attributes.
   override this.RenderAttributes(attributes: Dictionary<string, objnull>) =
     base.RenderAttributes attributes
-    if this.Value.HasValue then attributes["value"] <- this.Value.Value
+    match this.Value with NullV -> () | NonNullV value -> attributes["value"] <- value

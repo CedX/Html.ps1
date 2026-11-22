@@ -210,7 +210,7 @@ type NewElement(tagName: string, isVoid: bool) =
     if not (String.IsNullOrWhiteSpace this.Slot) then attributes["slot"] <- this.Slot
     match this.SpellCheck with Null -> () | NonNull value -> attributes["spellcheck"] <- value
     if this.Style.Count > 0 then attributes["style"] <- this.Style |> Seq.cast<DictionaryEntry> |> Seq.map Element.toCssProperty |> String.concat "; "
-    if this.TabIndex.HasValue then attributes["tabindex"] <- this.TabIndex.Value
+    match this.TabIndex with NullV -> () | NonNullV value -> attributes["tabindex"] <- value
     if not (String.IsNullOrWhiteSpace this.Title) then attributes["title"] <- this.Title
     match this.Translate with Null -> () | NonNull value -> attributes["translate"] <- value
 

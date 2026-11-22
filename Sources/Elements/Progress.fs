@@ -21,5 +21,5 @@ type NewProgressElement() =
   /// Populates the specified attribute collection with the element attributes.
   override this.RenderAttributes(attributes: Dictionary<string, objnull>) =
     base.RenderAttributes attributes
-    if this.Max.HasValue then attributes["max"] <- this.Max.Value
-    if this.Value.HasValue then attributes["value"] <- this.Value.Value
+    match this.Max with NullV -> () | NonNullV value -> attributes["max"] <- value
+    match this.Value with NullV -> () | NonNullV value -> attributes["value"] <- value
