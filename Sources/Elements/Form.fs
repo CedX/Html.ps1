@@ -46,10 +46,10 @@ type NewFormElement() =
   /// Populates the specified attribute collection with the element attributes.
   override this.RenderAttributes(attributes: Dictionary<string, objnull>) =
     base.RenderAttributes attributes
-    match this.Action with null -> () | value -> attributes["action"] <- value
-    match this.AutoComplete with null -> () | value -> attributes["autocomplete"] <- value
-    match this.EncType with null -> () | value -> attributes["enctype"] <- value
-    match this.Method with null -> () | value -> attributes["method"] <- value
+    match this.Action with Null -> () | NonNull value -> attributes["action"] <- value
+    match this.AutoComplete with Null -> () | NonNull value -> attributes["autocomplete"] <- value
+    match this.EncType with Null -> () | NonNull value -> attributes["enctype"] <- value
+    match this.Method with Null -> () | NonNull value -> attributes["method"] <- value
     if not (String.IsNullOrWhiteSpace this.Name) then attributes["name"] <- this.Name
     if this.NoValidate.IsPresent then attributes["novalidate"] <- true
     if not (Array.isEmpty this.Rel) then attributes["rel"] <- (String.concat " " this.Rel).Trim()

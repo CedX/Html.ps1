@@ -70,7 +70,7 @@ type NewTextareaElement() =
   override this.RenderAttributes(attributes: Dictionary<string, objnull>) =
     base.RenderAttributes attributes
     if not (Array.isEmpty this.AutoComplete) then attributes["autocomplete"] <- (String.concat " " this.AutoComplete).Trim()
-    match this.AutoCorrect with null -> () | value -> attributes["autocorrect"] <- value
+    match this.AutoCorrect with Null -> () | NonNull value -> attributes["autocorrect"] <- value
     if this.Cols > 0 then attributes["cols"] <- this.Cols
     if not (String.IsNullOrWhiteSpace this.DirName) then attributes["dirname"] <- this.DirName
     if this.Disabled.IsPresent then attributes["disabled"] <- true
@@ -82,4 +82,4 @@ type NewTextareaElement() =
     if this.ReadOnly.IsPresent then attributes["readonly"] <- true
     if this.Required.IsPresent then attributes["required"] <- true
     if this.Rows > 0 then attributes["rows"] <- this.Rows
-    match this.Wrap with null -> () | value -> attributes["wrap"] <- value
+    match this.Wrap with Null -> () | NonNull value -> attributes["wrap"] <- value

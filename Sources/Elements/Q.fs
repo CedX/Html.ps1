@@ -17,4 +17,4 @@ type NewQElement() =
   /// Populates the specified attribute collection with the element attributes.
   override this.RenderAttributes(attributes: Dictionary<string, objnull>) =
     base.RenderAttributes attributes
-    match this.Cite with null -> () | value -> attributes["cite"] <- value
+    match this.Cite with Null -> () | NonNull value -> attributes["cite"] <- value

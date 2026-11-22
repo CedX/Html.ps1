@@ -28,7 +28,7 @@ type NewTemplateElement() =
   /// Populates the specified attribute collection with the element attributes.
   override this.RenderAttributes(attributes: Dictionary<string, objnull>) =
     base.RenderAttributes attributes
-    match this.ShadowRootMode with null -> () | value -> attributes["shadowrootmode"] <- value
+    match this.ShadowRootMode with Null -> () | NonNull value -> attributes["shadowrootmode"] <- value
     if this.ShadowRootClonable.IsPresent then attributes["shadowrootclonable"] <- true
     if this.ShadowRootDelegatesFocus.IsPresent then attributes["shadowrootdelegatesfocus"] <- true
     if this.ShadowRootSerializable.IsPresent then attributes["shadowrootserializable"] <- true

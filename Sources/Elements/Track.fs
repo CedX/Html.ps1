@@ -36,6 +36,6 @@ type NewTrackElement() =
     base.RenderAttributes attributes
     attributes["src"] <- this.Src
     if this.Default.IsPresent then attributes["default"] <- true
-    match this.Kind with null -> () | value -> attributes["kind"] <- value
+    match this.Kind with Null -> () | NonNull value -> attributes["kind"] <- value
     if not (String.IsNullOrWhiteSpace this.Label) then attributes["label"] <- this.Label
-    match this.SrcLang with null -> () | value -> attributes["srclang"] <- value.Name
+    match this.SrcLang with Null -> () | NonNull value -> attributes["srclang"] <- value.Name

@@ -47,9 +47,9 @@ type NewAudioElement() =
     base.RenderAttributes attributes
     if this.AutoPlay.IsPresent then attributes["autoplay"] <- true
     if this.Controls.IsPresent then attributes["controls"] <- true
-    match this.CrossOrigin with null -> () | value -> attributes["crossorigin"] <- value
+    match this.CrossOrigin with Null -> () | NonNull value -> attributes["crossorigin"] <- value
     if this.DisableRemotePlayback.IsPresent then attributes["disableremoteplayback"] <- true
     if this.Loop.IsPresent then attributes["loop"] <- true
     if this.Muted.IsPresent then attributes["muted"] <- true
-    match this.Preload with null -> () | value -> attributes["preload"] <- value
-    match this.Src with null -> () | value -> attributes["src"] <- value
+    match this.Preload with Null -> () | NonNull value -> attributes["preload"] <- value
+    match this.Src with Null -> () | NonNull value -> attributes["src"] <- value

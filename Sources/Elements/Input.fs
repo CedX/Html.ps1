@@ -163,16 +163,16 @@ type NewInputElement() =
   override this.RenderAttributes(attributes: Dictionary<string, objnull>) =
     base.RenderAttributes attributes
     if not (String.IsNullOrWhiteSpace this.Accept) then attributes["accept"] <- this.Accept
-    match this.Alt with null -> () | value -> attributes["alt"] <- value
+    match this.Alt with Null -> () | NonNull value -> attributes["alt"] <- value
     if not (Array.isEmpty this.AutoComplete) then attributes["autocomplete"] <- (String.concat " " this.AutoComplete).Trim()
-    match this.Capture with null -> () | value -> attributes["capture"] <- value
+    match this.Capture with Null -> () | NonNull value -> attributes["capture"] <- value
     if this.Checked.IsPresent then attributes["checked"] <- true
     if not (String.IsNullOrWhiteSpace this.DirName) then attributes["dirname"] <- this.DirName
     if this.Disabled.IsPresent then attributes["disabled"] <- true
     if not (String.IsNullOrWhiteSpace this.Form) then attributes["form"] <- this.Form
-    match this.FormAction with null -> () | value -> attributes["formaction"] <- value
-    match this.FormEnctype with null -> () | value -> attributes["formenctype"] <- value
-    match this.FormMethod with null -> () | value -> attributes["formmethod"] <- value
+    match this.FormAction with Null -> () | NonNull value -> attributes["formaction"] <- value
+    match this.FormEnctype with Null -> () | NonNull value -> attributes["formenctype"] <- value
+    match this.FormMethod with Null -> () | NonNull value -> attributes["formmethod"] <- value
     if this.FormNoValidate.IsPresent then attributes["formnovalidate"] <- true
     if not (String.IsNullOrWhiteSpace this.FormTarget) then attributes["formtarget"] <- this.FormTarget
     if this.Height >= 0 then attributes["height"] <- this.Height
@@ -183,14 +183,14 @@ type NewInputElement() =
     if this.MinLength >= 0 then attributes["minlength"] <- this.MinLength
     if this.Multiple.IsPresent then attributes["multiple"] <- true
     if not (String.IsNullOrWhiteSpace this.Name) then attributes["name"] <- this.Name
-    match this.Pattern with null -> () | value -> attributes["pattern"] <- (string value).Replace(@"\", @"\\")
+    match this.Pattern with Null -> () | NonNull value -> attributes["pattern"] <- (string value).Replace(@"\", @"\\")
     if not (String.IsNullOrWhiteSpace this.Placeholder) then attributes["placeholder"] <- this.Placeholder
     if not (String.IsNullOrWhiteSpace this.PopoverTarget) then attributes["popovertarget"] <- this.PopoverTarget
-    match this.PopoverTargetAction with null -> () | value -> attributes["popovertargetaction"] <- value
+    match this.PopoverTargetAction with Null -> () | NonNull value -> attributes["popovertargetaction"] <- value
     if this.ReadOnly.IsPresent then attributes["readonly"] <- true
     if this.Required.IsPresent then attributes["required"] <- true
     if this.Size > 0 then attributes["size"] <- this.Size
     if not (String.IsNullOrWhiteSpace this.Step) then attributes["step"] <- this.Step
-    match this.Type with null -> () | value -> attributes["type"] <- value
-    match this.Value with null -> () | value -> attributes["value"] <- value
+    match this.Type with Null -> () | NonNull value -> attributes["type"] <- value
+    match this.Value with Null -> () | NonNull value -> attributes["value"] <- value
     if this.Width >= 0 then attributes["width"] <- this.Width

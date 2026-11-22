@@ -50,10 +50,10 @@ type NewImgElement() =
   override this.RenderAttributes(attributes: Dictionary<string, objnull>) =
     base.RenderAttributes attributes
     attributes["src"] <- this.Src
-    match this.Alt with null -> () | value -> attributes["alt"] <- value
+    match this.Alt with Null -> () | NonNull value -> attributes["alt"] <- value
     if this.Height >= 0 then attributes["height"] <- this.Height
     if this.IsMap.IsPresent then attributes["ismap"] <- true
-    match this.Loading with null -> () | value -> attributes["loading"] <- value
+    match this.Loading with Null -> () | NonNull value -> attributes["loading"] <- value
     if not (Array.isEmpty this.Sizes) then attributes["sizes"] <- String.concat ", " this.Sizes
     if not (Array.isEmpty this.SrcSet) then attributes["srcset"] <- String.concat ", " this.SrcSet
     if not (String.IsNullOrWhiteSpace this.UseMap) then attributes["usemap"] <- if this.UseMap.StartsWith '#' then this.UseMap else $"#{this.UseMap}"

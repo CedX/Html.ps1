@@ -26,4 +26,4 @@ type ProtectString() =
 
   /// Performs execution of this command.
   override this.ProcessRecord () =
-    this.WriteObject (match this.Value with null -> "" | value -> encoder.Encode value)
+    this.WriteObject (match this.Value with Null -> "" | NonNull value -> encoder.Encode value)

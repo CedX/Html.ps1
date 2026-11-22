@@ -32,7 +32,7 @@ type NewQueryString() =
   override this.ProcessRecord () =
     let collection = HttpUtility.ParseQueryString (defaultIfNull "" this.Value)
     for entry in Seq.cast<DictionaryEntry> this.InputObject do
-      collection.Add (string entry.Key, match entry.Value with null -> null | value -> string value)
+      collection.Add (string entry.Key, match entry.Value with Null -> null | NonNull value -> string value)
 
     if this.AsCollection.IsPresent then this.WriteObject collection
     else

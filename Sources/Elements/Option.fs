@@ -32,4 +32,4 @@ type NewOptionElement() =
     if this.Disabled.IsPresent then attributes["disabled"] <- true
     if not (String.IsNullOrWhiteSpace this.Label) then attributes["label"] <- this.Label
     if this.Selected.IsPresent then attributes["selected"] <- true
-    match this.Value with null -> () | value -> attributes["value"] <- value
+    match this.Value with Null -> () | NonNull value -> attributes["value"] <- value

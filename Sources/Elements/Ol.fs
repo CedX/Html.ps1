@@ -27,4 +27,4 @@ type NewOlElement() =
     base.RenderAttributes attributes
     if this.Reversed.IsPresent then attributes["reversed"] <- true
     if this.Start.HasValue then attributes["start"] <- this.Start.Value
-    match this.Type with null -> () | value -> attributes["type"] <- value
+    match this.Type with Null -> () | NonNull value -> attributes["type"] <- value

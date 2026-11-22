@@ -74,13 +74,13 @@ type NewButtonElement() =
     if not (String.IsNullOrWhiteSpace this.CommandFor) then attributes["commandfor"] <- this.CommandFor
     if this.Disabled.IsPresent then attributes["disabled"] <- true
     if not (String.IsNullOrWhiteSpace this.Form) then attributes["form"] <- this.Form
-    match this.FormAction with null -> () | value -> attributes["formaction"] <- value
-    match this.FormEnctype with null -> () | value -> attributes["formenctype"] <- value
-    match this.FormMethod with null -> () | value -> attributes["formmethod"] <- value
+    match this.FormAction with Null -> () | NonNull value -> attributes["formaction"] <- value
+    match this.FormEnctype with Null -> () | NonNull value -> attributes["formenctype"] <- value
+    match this.FormMethod with Null -> () | NonNull value -> attributes["formmethod"] <- value
     if this.FormNoValidate.IsPresent then attributes["formnovalidate"] <- true
     if not (String.IsNullOrWhiteSpace this.FormTarget) then attributes["formtarget"] <- this.FormTarget
     if not (String.IsNullOrWhiteSpace this.Name) then attributes["name"] <- this.Name
     if not (String.IsNullOrWhiteSpace this.PopoverTarget) then attributes["popovertarget"] <- this.PopoverTarget
-    match this.PopoverTargetAction with null -> () | value -> attributes["popovertargetaction"] <- value
-    match this.Type with null -> () | value -> attributes["type"] <- value
-    match this.Value with null -> () | value -> attributes["value"] <- value
+    match this.PopoverTargetAction with Null -> () | NonNull value -> attributes["popovertargetaction"] <- value
+    match this.Type with Null -> () | NonNull value -> attributes["type"] <- value
+    match this.Value with Null -> () | NonNull value -> attributes["value"] <- value

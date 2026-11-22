@@ -37,9 +37,9 @@ type NewScriptElement() =
   /// Populates the specified attribute collection with the element attributes.
   override this.RenderAttributes(attributes: Dictionary<string, objnull>) =
     base.RenderAttributes attributes
-    match this.Src with null -> () | value -> attributes["src"] <- value
+    match this.Src with Null -> () | NonNull value -> attributes["src"] <- value
     if this.Async.IsPresent then attributes["async"] <- true
-    match this.CrossOrigin with null -> () | value -> attributes["crossorigin"] <- value
+    match this.CrossOrigin with Null -> () | NonNull value -> attributes["crossorigin"] <- value
     if this.Defer.IsPresent then attributes["defer"] <- true
     if not (String.IsNullOrWhiteSpace this.Integrity) then attributes["integrity"] <- this.Integrity
     if not (String.IsNullOrWhiteSpace this.Type) then attributes["type"] <- this.Type

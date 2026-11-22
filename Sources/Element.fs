@@ -191,28 +191,28 @@ type NewElement(tagName: string, isVoid: bool) =
   /// Populates the specified attribute collection with the element attributes.
   default this.RenderAttributes(attributes: Dictionary<string, objnull>) =
     for entry in Seq.cast<DictionaryEntry> this.Aria do attributes[$"aria-{(string entry.Key).ToLowerInvariant()}"] <- entry.Value
-    match this.AutoCapitalize with null -> () | value -> attributes["autocapitalize"] <- value
+    match this.AutoCapitalize with Null -> () | NonNull value -> attributes["autocapitalize"] <- value
     if this.AutoFocus.IsPresent then attributes["autofocus"] <- true
     if not (Array.isEmpty this.Class) then attributes["class"] <- (String.concat " " this.Class).Trim()
-    match this.ContentEditable with null -> () | value -> attributes["contenteditable"] <- value
+    match this.ContentEditable with Null -> () | NonNull value -> attributes["contenteditable"] <- value
     for entry in Seq.cast<DictionaryEntry> this.DataSet do attributes[$"data-{Element.kebabCase (string entry.Key)}"] <- entry.Value
-    match this.Dir with null -> () | value -> attributes["dir"] <- value
-    match this.Draggable with null -> () | value -> attributes["draggable"] <- value
+    match this.Dir with Null -> () | NonNull value -> attributes["dir"] <- value
+    match this.Draggable with Null -> () | NonNull value -> attributes["draggable"] <- value
     if this.Hidden.IsPresent then attributes["hidden"] <- true
     for entry in Seq.cast<DictionaryEntry> this.Hx do attributes[$"hx-{Element.kebabCase (string entry.Key)}"] <- entry.Value
     if not (String.IsNullOrWhiteSpace this.Id) then attributes["id"] <- this.Id
     if this.Inert.IsPresent then attributes["inert"] <- true
-    match this.InputMode with null -> () | value -> attributes["inputmode"] <- value
-    match this.Lang with null -> () | value -> attributes["lang"] <- value.Name
+    match this.InputMode with Null -> () | NonNull value -> attributes["inputmode"] <- value
+    match this.Lang with Null -> () | NonNull value -> attributes["lang"] <- value.Name
     for entry in Seq.cast<DictionaryEntry> this.On do attributes[$"on{(string entry.Key).ToLowerInvariant()}"] <- entry.Value
-    match this.Popover with null -> () | value -> attributes["popover"] <- value
+    match this.Popover with Null -> () | NonNull value -> attributes["popover"] <- value
     if not (String.IsNullOrWhiteSpace this.Role) then attributes["role"] <- this.Role
     if not (String.IsNullOrWhiteSpace this.Slot) then attributes["slot"] <- this.Slot
-    match this.SpellCheck with null -> () | value -> attributes["spellcheck"] <- value
+    match this.SpellCheck with Null -> () | NonNull value -> attributes["spellcheck"] <- value
     if this.Style.Count > 0 then attributes["style"] <- this.Style |> Seq.cast<DictionaryEntry> |> Seq.map Element.toCssProperty |> String.concat "; "
     if this.TabIndex.HasValue then attributes["tabindex"] <- this.TabIndex.Value
     if not (String.IsNullOrWhiteSpace this.Title) then attributes["title"] <- this.Title
-    match this.Translate with null -> () | value -> attributes["translate"] <- value
+    match this.Translate with Null -> () | NonNull value -> attributes["translate"] <- value
 
 /// Creates a new custom element.
 [<Cmdlet(VerbsCommon.New, "HtmlCustomElement"); Alias("tag"); OutputType(typeof<string>)>]

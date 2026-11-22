@@ -22,12 +22,12 @@ type NewInsElement() =
   /// Populates the specified attribute collection with the element attributes.
   override this.RenderAttributes(attributes: Dictionary<string, objnull>) =
     base.RenderAttributes attributes
-    match this.Cite with null -> () | value -> attributes["cite"] <- value
+    match this.Cite with Null -> () | NonNull value -> attributes["cite"] <- value
 
     let result: Result<string | null, NotSupportedException> =
       match this.DateTime with
-      | null -> Ok null
-      | dateTime ->
+      | Null -> Ok null
+      | NonNull dateTime ->
         match (match dateTime with :? PSObject as psObject -> psObject.BaseObject | value -> value) with
         | :? DateOnly as value -> Ok (value.ToString "o")
         | :? DateTime as value -> Ok (value.ToString "o")

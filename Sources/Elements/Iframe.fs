@@ -51,8 +51,8 @@ type NewIframeElement() =
     attributes["src"] <- this.Src
     if not (String.IsNullOrWhiteSpace this.Allow) then attributes["allow"] <- this.Allow
     if this.Height >= 0 then attributes["height"] <- this.Height
-    match this.Loading with null -> () | value -> attributes["loading"] <- value
+    match this.Loading with Null -> () | NonNull value -> attributes["loading"] <- value
     if not (String.IsNullOrWhiteSpace this.Name) then attributes["name"] <- this.Name
-    match this.ReferrerPolicy with null -> () | value -> attributes["referrerpolicy"] <- value
+    match this.ReferrerPolicy with Null -> () | NonNull value -> attributes["referrerpolicy"] <- value
     if not (Array.isEmpty this.Sandbox) then attributes["sandbox"] <- (String.concat " " this.Sandbox).Trim()
     if this.Width >= 0 then attributes["width"] <- this.Width

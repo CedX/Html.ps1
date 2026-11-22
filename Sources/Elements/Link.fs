@@ -48,7 +48,7 @@ type NewLinkElement() =
     attributes["rel"] <- (String.concat " " this.Rel).Trim()
     attributes["href"] <- this.Href
     if not (String.IsNullOrWhiteSpace this.As) then attributes["as"] <- this.As
-    match this.CrossOrigin with null -> () | value -> attributes["crossorigin"] <- value
+    match this.CrossOrigin with Null -> () | NonNull value -> attributes["crossorigin"] <- value
     if not (String.IsNullOrWhiteSpace this.Integrity) then attributes["integrity"] <- this.Integrity
     if not (String.IsNullOrWhiteSpace this.Media) then attributes["media"] <- this.Media
     if not (Array.isEmpty this.Sizes) then attributes["sizes"] <- (String.concat " " this.Sizes).Trim()

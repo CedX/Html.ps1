@@ -67,14 +67,14 @@ type NewVideoElement() =
     base.RenderAttributes attributes
     if this.AutoPlay.IsPresent then attributes["autoplay"] <- true
     if this.Controls.IsPresent then attributes["controls"] <- true
-    match this.CrossOrigin with null -> () | value -> attributes["crossorigin"] <- value
+    match this.CrossOrigin with Null -> () | NonNull value -> attributes["crossorigin"] <- value
     if this.DisablePictureInPicture.IsPresent then attributes["disablepictureinpicture"] <- true
     if this.DisableRemotePlayback.IsPresent then attributes["disableremoteplayback"] <- true
     if this.Height >= 0 then attributes["height"] <- this.Height
     if this.Loop.IsPresent then attributes["loop"] <- true
     if this.Muted.IsPresent then attributes["muted"] <- true
     if this.PlaysInline.IsPresent then attributes["playsinline"] <- true
-    match this.Poster with null -> () | value -> attributes["poster"] <- value
-    match this.Preload with null -> () | value -> attributes["preload"] <- value
-    match this.Src with null -> () | value -> attributes["src"] <- value
+    match this.Poster with Null -> () | NonNull value -> attributes["poster"] <- value
+    match this.Preload with Null -> () | NonNull value -> attributes["preload"] <- value
+    match this.Src with Null -> () | NonNull value -> attributes["src"] <- value
     if this.Width >= 0 then attributes["width"] <- this.Width

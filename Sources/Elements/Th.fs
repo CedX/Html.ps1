@@ -38,4 +38,4 @@ type NewThElement() =
     if this.ColSpan >= 0 then attributes["colspan"] <- this.ColSpan
     if not (Array.isEmpty this.Headers) then attributes["headers"] <- (String.concat " " this.Headers).Trim()
     if this.RowSpan >= 0 then attributes["rowspan"] <- this.RowSpan
-    match this.Scope with null -> () | value -> attributes["scope"] <- value
+    match this.Scope with Null -> () | NonNull value -> attributes["scope"] <- value

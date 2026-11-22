@@ -20,5 +20,5 @@ type NewDialogElement() =
   /// Populates the specified attribute collection with the element attributes.
   override this.RenderAttributes(attributes: Dictionary<string, objnull>) =
     base.RenderAttributes attributes
-    match this.ClosedBy with null -> () | value -> attributes["closedby"] <- value
+    match this.ClosedBy with Null -> () | NonNull value -> attributes["closedby"] <- value
     if this.Open.IsPresent then attributes["open"] <- true
