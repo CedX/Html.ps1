@@ -14,7 +14,7 @@ type ProtectString() =
   /// The string to encode.
   [<Parameter(Mandatory = true, Position = 1, ValueFromPipeline = true)>]
   [<AllowEmptyString; AllowNull>]
-  member val Value: string | null = "" with get, set
+  member val Value: string|null = "" with get, set
 
   /// The character encoding to use.
   [<Parameter; ValidateSet("Html", "Url")>]

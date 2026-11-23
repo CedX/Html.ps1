@@ -12,7 +12,7 @@ type NewAreaElement() =
 
   /// A text to display on browsers that do not display images.
   [<Parameter>]
-  member val Alt: string | null = null with get, set
+  member val Alt: string|null = null with get, set
 
   /// The browsing context to show the results of navigation.
   [<Parameter; ValidateCount(3, Int32.MaxValue)>]
@@ -24,7 +24,7 @@ type NewAreaElement() =
 
   /// The hyperlink target for the area.
   [<Parameter(Mandatory = true)>]
-  member val Href: Uri | null = null with get, set
+  member val Href: Uri|null = null with get, set
 
   /// A list of URLs. When the link is followed, the browser will send `POST` requests with the body `PING` to the URLs.
   [<Parameter>]
@@ -36,7 +36,7 @@ type NewAreaElement() =
 
   /// The browsing context to show the results of navigation.
   [<Parameter; ValidateSet("circle", "default", "poly", "rect")>]
-  member val Shape: string | null = null with get, set
+  member val Shape: string|null = null with get, set
 
   /// The browsing context to show the results of navigation.
   [<Parameter>]

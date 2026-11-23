@@ -13,7 +13,7 @@ type NewInsElement() =
 
   /// A URI for a resource that explains the change.
   [<Parameter>]
-  member val Cite: Uri | null = null with get, set
+  member val Cite: Uri|null = null with get, set
 
   /// The date and time of the change.
   [<Parameter>]
@@ -24,7 +24,7 @@ type NewInsElement() =
     base.RenderAttributes attributes
     match this.Cite with Null -> () | NonNull value -> attributes["cite"] <- value
 
-    let result: Result<string | null, NotSupportedException> =
+    let result: Result<string|null, NotSupportedException> =
       match this.DateTime with
       | Null -> Ok null
       | NonNull dateTime ->

@@ -11,7 +11,7 @@ type NewDialogElement() =
 
   /// Specifies the types of user actions that can be used to close the element.
   [<Parameter; ValidateSet("any", "closerequest", "none")>]
-  member val ClosedBy: string | null = null with get, set
+  member val ClosedBy: string|null = null with get, set
 
   /// Value indicating whether the dialog box is active and is available for interaction.
   [<Parameter>]

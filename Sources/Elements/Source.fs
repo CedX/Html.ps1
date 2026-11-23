@@ -24,7 +24,7 @@ type NewSourceElement() =
 
   /// The URL of the media resource
   [<Parameter(Mandatory = true, ParameterSetName = "Src")>]
-  member val Src: Uri | null = null with get, set
+  member val Src: Uri|null = null with get, set
 
   /// A list of one or more image URLs and their descriptors.
   [<Parameter(Mandatory = true, ParameterSetName = "SrcSet")>]

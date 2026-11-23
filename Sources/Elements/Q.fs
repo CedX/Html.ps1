@@ -12,7 +12,7 @@ type NewQElement() =
 
   /// A URL that designates a source document or message for the information quoted.
   [<Parameter>]
-  member val Cite: Uri | null = null with get, set
+  member val Cite: Uri|null = null with get, set
 
   /// Populates the specified attribute collection with the element attributes.
   override this.RenderAttributes(attributes: Dictionary<string, objnull>) =

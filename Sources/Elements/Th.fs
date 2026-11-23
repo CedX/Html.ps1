@@ -29,7 +29,7 @@ type NewThElement() =
 
   /// Defines the cells that the header element relates to.
   [<Parameter; ValidateSet("col", "colgroup", "row", "rowgroup")>]
-  member val Scope: string | null = null with get, set
+  member val Scope: string|null = null with get, set
 
   /// Populates the specified attribute collection with the element attributes.
   override this.RenderAttributes(attributes: Dictionary<string, objnull>) =

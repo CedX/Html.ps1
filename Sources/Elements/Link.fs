@@ -16,11 +16,11 @@ type NewLinkElement() =
 
   /// Value indicating whether CORS must be used when fetching the resource.
   [<Parameter; ValidateSet("anonymous", "use-credentials")>]
-  member val CrossOrigin: string | null = null with get, set
+  member val CrossOrigin: string|null = null with get, set
 
   /// The URL of the linked resource.
   [<Parameter(Mandatory = true)>]
-  member val Href: Uri | null = null with get, set
+  member val Href: Uri|null = null with get, set
 
   /// A base64-encoded cryptographic hash of the resource (file) to fetch.
   [<Parameter>]

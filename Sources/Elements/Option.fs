@@ -24,7 +24,7 @@ type NewOptionElement() =
 
   /// The value to be submitted with the form.
   [<Parameter>]
-  member val Value: string | null = null with get, set
+  member val Value: string|null = null with get, set
 
   /// Populates the specified attribute collection with the element attributes.
   override this.RenderAttributes(attributes: Dictionary<string, objnull>) =

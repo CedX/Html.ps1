@@ -20,7 +20,7 @@ type NewAudioElement() =
 
   /// Value indicating whether CORS must be used when fetching the resource.
   [<Parameter; ValidateSet("anonymous", "use-credentials")>]
-  member val CrossOrigin: string | null = null with get, set
+  member val CrossOrigin: string|null = null with get, set
 
   /// Value indicating whether to disable the capability of remote playback in devices that are attached using wired and wireless technologies.
   [<Parameter>]
@@ -36,11 +36,11 @@ type NewAudioElement() =
 
   /// Value providing a hint to the browser about what the author thinks will lead to the best user experience.
   [<Parameter; ValidateSet("auto", "none", "metadata")>]
-  member val Preload: string | null = null with get, set
+  member val Preload: string|null = null with get, set
 
   /// The URL of the audio to embed.
   [<Parameter>]
-  member val Src: Uri | null = null with get, set
+  member val Src: Uri|null = null with get, set
 
   /// Populates the specified attribute collection with the element attributes.
   override this.RenderAttributes(attributes: Dictionary<string, objnull>) =

@@ -12,7 +12,7 @@ type NewImgElement() =
 
   /// A text to display on browsers that do not display images.
   [<Parameter>]
-  member val Alt: string | null = null with get, set
+  member val Alt: string|null = null with get, set
 
   /// The intrinsic height of the image, in CSS pixels.
   [<Parameter; ValidateRange(ValidateRangeKind.NonNegative)>]
@@ -24,7 +24,7 @@ type NewImgElement() =
 
   /// Value indicating how the browser should load the image.
   [<Parameter; ValidateSet("eager", "lazy")>]
-  member val Loading: string | null = null with get, set
+  member val Loading: string|null = null with get, set
 
   /// The intended display sizes of the image.
   [<Parameter>]
@@ -32,7 +32,7 @@ type NewImgElement() =
 
   /// The image URL.
   [<Parameter(Mandatory = true)>]
-  member val Src: Uri | null = null with get, set
+  member val Src: Uri|null = null with get, set
 
   /// The possible image sources for the user agent to use.
   [<Parameter>]

@@ -20,7 +20,7 @@ type NewVideoElement() =
 
   /// Value indicating whether CORS must be used when fetching the resource.
   [<Parameter; ValidateSet("anonymous", "use-credentials")>]
-  member val CrossOrigin: string | null = null with get, set
+  member val CrossOrigin: string|null = null with get, set
 
   /// Value indicating whether to prevent the browser from suggesting a Picture-in-Picture context menu or to request Picture-in-Picture automatically.
   [<Parameter>]
@@ -48,15 +48,15 @@ type NewVideoElement() =
 
   /// The URL for an image to be shown while the video is downloading.
   [<Parameter>]
-  member val Poster: Uri | null = null with get, set
+  member val Poster: Uri|null = null with get, set
 
   /// Value providing a hint to the browser about what the author thinks will lead to the best user experience.
   [<Parameter; ValidateSet("auto", "none", "metadata")>]
-  member val Preload: string | null = null with get, set
+  member val Preload: string|null = null with get, set
 
   /// The URL of the video to embed.
   [<Parameter>]
-  member val Src: Uri | null = null with get, set
+  member val Src: Uri|null = null with get, set
 
   /// The width of the video's display area, in CSS pixels.
   [<Parameter; ValidateRange(ValidateRangeKind.NonNegative)>]

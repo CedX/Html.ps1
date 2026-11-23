@@ -17,7 +17,7 @@ type NewTrackElement() =
 
   /// Value indicating how the text track is meant to be used.
   [<Parameter; ValidateSet("captions", "chapters", "descriptions", "metadata", "subtitles")>]
-  member val Kind: string | null = null with get, set
+  member val Kind: string|null = null with get, set
 
   /// A user-readable title of the text track which is used by the browser when listing available text tracks.
   [<Parameter>]
@@ -25,11 +25,11 @@ type NewTrackElement() =
 
   /// The address of the track (`.vtt` file).
   [<Parameter(Mandatory = true)>]
-  member val Src: Uri | null = null with get, set
+  member val Src: Uri|null = null with get, set
 
   /// The language of the track text data.
   [<Parameter>]
-  member val SrcLang: CultureInfo | null = null with get, set
+  member val SrcLang: CultureInfo|null = null with get, set
 
   /// Populates the specified attribute collection with the element attributes.
   override this.RenderAttributes(attributes: Dictionary<string, objnull>) =

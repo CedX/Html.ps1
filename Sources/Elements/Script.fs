@@ -16,7 +16,7 @@ type NewScriptElement() =
 
   /// Value indicating whether CORS must be used when fetching the resource.
   [<Parameter; ValidateSet("anonymous", "use-credentials")>]
-  member val CrossOrigin: string | null = null with get, set
+  member val CrossOrigin: string|null = null with get, set
 
   /// Value indicating whether the script is meant to be executed after the document has been parsed, but before firing `DOMContentLoaded` event.
   [<Parameter>]
@@ -28,7 +28,7 @@ type NewScriptElement() =
 
   /// The URI of an external script.
   [<Parameter>]
-  member val Src: Uri | null = null with get, set
+  member val Src: Uri|null = null with get, set
 
   /// The type of script represented.
   [<Parameter>]

@@ -66,7 +66,7 @@ type NewElement(tagName: string, isVoid: bool) =
 
   /// Value indicating whether inputted text is automatically capitalized.
   [<Parameter; ValidateSet("characters", "none", "off", "on", "sentences", "words")>]
-  member val AutoCapitalize: string | null = null with get, set
+  member val AutoCapitalize: string|null = null with get, set
 
   /// Value indicating whether the element should have input focus when the page loads.
   [<Parameter>]
@@ -85,7 +85,7 @@ type NewElement(tagName: string, isVoid: bool) =
 
   /// Value indicating whether the element is editable by the user.
   [<Parameter; ValidateSet("false", "plaintext-only", "true")>]
-  member val ContentEditable: string | null = null with get, set
+  member val ContentEditable: string|null = null with get, set
 
   /// The data attributes to render.
   [<Parameter; ValidateNotNull>]
@@ -93,11 +93,11 @@ type NewElement(tagName: string, isVoid: bool) =
 
   /// The directionality of the element's text.
   [<Parameter; ValidateSet("auto", "ltr", "rtl")>]
-  member val Dir: string | null = null with get, set
+  member val Dir: string|null = null with get, set
 
   /// Value indicating whether the element can be dragged.
   [<Parameter; ValidateSet("false", "true")>]
-  member val Draggable: string | null = null with get, set
+  member val Draggable: string|null = null with get, set
 
   /// Value indicating whether the browser should not render the contents of this element.
   [<Parameter>]
@@ -117,15 +117,15 @@ type NewElement(tagName: string, isVoid: bool) =
 
   /// A hint at the type of data that might be entered by the user while editing the element or its contents.
   [<Parameter; ValidateSet("decimal", "email", "none", "numeric", "search", "tel", "text", "url")>]
-  member val InputMode: string | null = null with get, set
+  member val InputMode: string|null = null with get, set
 
   /// The element's language.
   [<Parameter>]
-  member val Lang: CultureInfo | null = null with get, set
+  member val Lang: CultureInfo|null = null with get, set
 
   /// Value indicating whether the element is a popover element.
   [<Parameter; ValidateSet("auto", "hint", "manual")>]
-  member val Popover: string | null = null with get, set
+  member val Popover: string|null = null with get, set
 
   /// The event handler attributes to render.
   [<Parameter; ValidateNotNull>]
@@ -141,7 +141,7 @@ type NewElement(tagName: string, isVoid: bool) =
 
   /// Value indicating whether the element is subject to spell-checking by the underlying browser/OS.
   [<Parameter; ValidateSet("false", "true")>]
-  member val SpellCheck: string | null = null with get, set
+  member val SpellCheck: string|null = null with get, set
 
   /// The CSS styling declarations applied to the element.
   [<Parameter; ValidateNotNull>]
@@ -157,7 +157,7 @@ type NewElement(tagName: string, isVoid: bool) =
 
   /// Value indicating whether the element's text should be translated when the page is localized.
   [<Parameter; ValidateSet("no", "yes")>]
-  member val Translate: string | null = null with get, set
+  member val Translate: string|null = null with get, set
 
   /// Performs execution of this command.
   override this.ProcessRecord () =

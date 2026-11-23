@@ -16,7 +16,7 @@ type NewEmbedElement() =
 
   /// The URL of the resource being embedded.
   [<Parameter(Mandatory = true)>]
-  member val Src: Uri | null = null with get, set
+  member val Src: Uri|null = null with get, set
 
   /// The media type to use, optionally including a `codecs` parameter.
   [<Parameter(Mandatory = true)>]

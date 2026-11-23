@@ -19,7 +19,7 @@ type NewTimeElement() =
   override this.RenderAttributes(attributes: Dictionary<string, objnull>) =
     base.RenderAttributes attributes
 
-    let result: Result<string | null, NotSupportedException> =
+    let result: Result<string|null, NotSupportedException> =
       match this.DateTime with
       | Null -> Ok null
       | NonNull dateTime ->

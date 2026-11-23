@@ -12,7 +12,7 @@ type NewObjectElement() =
 
   /// The URL of the resource being embedded.
   [<Parameter(Mandatory = true)>]
-  member val Data: Uri | null = null with get, set
+  member val Data: Uri|null = null with get, set
 
   /// The identifier of a `form` element to associate with the element.
   [<Parameter>]

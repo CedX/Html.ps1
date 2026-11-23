@@ -20,7 +20,7 @@ type NewOlElement() =
 
   /// Value indicating the current ordinal value of the list item as defined by the `ol` element.
   [<Parameter; ValidateSet("1", "A", "a", "I", "i")>]
-  member val Type: string | null = null with get, set
+  member val Type: string|null = null with get, set
 
   /// Populates the specified attribute collection with the element attributes.
   override this.RenderAttributes(attributes: Dictionary<string, objnull>) =

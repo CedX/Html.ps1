@@ -29,15 +29,15 @@ type NewButtonElement() =
 
   /// The URL that processes the information submitted by the button.
   [<Parameter>]
-  member val FormAction: Uri | null = null with get, set
+  member val FormAction: Uri|null = null with get, set
 
   /// Value indicating how to encode the form data that is submitted.
   [<Parameter; ValidateSet(MediaTypeNames.Application.FormUrlEncoded, MediaTypeNames.Multipart.FormData, MediaTypeNames.Text.Plain)>]
-  member val FormEnctype: string | null = null with get, set
+  member val FormEnctype: string|null = null with get, set
 
   /// The HTTP method used to submit the form.
   [<Parameter; ValidateSet("dialog", "get", "post")>]
-  member val FormMethod: string | null = null with get, set
+  member val FormMethod: string|null = null with get, set
 
   /// Value indicating whether the form is not to be validated when it is submitted.
   [<Parameter>]
@@ -57,11 +57,11 @@ type NewButtonElement() =
 
   /// The action to be performed on a popover element being controlled via the `PopoverTarget` attribute.
   [<Parameter; ValidateSet("hide", "show", "toggle")>]
-  member val PopoverTargetAction: string | null = null with get, set
+  member val PopoverTargetAction: string|null = null with get, set
 
   /// The default behavior of the button.
   [<Parameter; ValidateSet("button", "reset", "submit")>]
-  member val Type: string | null = null with get, set
+  member val Type: string|null = null with get, set
 
   /// The value of the control.
   [<Parameter>]

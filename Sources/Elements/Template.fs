@@ -19,7 +19,7 @@ type NewTemplateElement() =
 
   /// Value indicating whether to create a shadow root for the parent element.
   [<Parameter; ValidateSet("closed", "open")>]
-  member val ShadowRootMode: string | null = null with get, set
+  member val ShadowRootMode: string|null = null with get, set
 
   /// Value indicating whether the shadow root is serializable.
   [<Parameter>]

@@ -13,19 +13,19 @@ type NewFormElement() =
 
   /// The URL that processes the form submission.
   [<Parameter>]
-  member val Action: Uri | null = null with get, set
+  member val Action: Uri|null = null with get, set
 
   /// Value indicating whether input elements can by default have their values automatically completed by the browser.
   [<Parameter; ValidateSet("off", "on")>]
-  member val AutoComplete: string | null = null with get, set
+  member val AutoComplete: string|null = null with get, set
 
   /// The media type of the form submission.
   [<Parameter; ValidateSet(MediaTypeNames.Application.FormUrlEncoded, MediaTypeNames.Multipart.FormData, MediaTypeNames.Text.Plain)>]
-  member val EncType: string | null = null with get, set
+  member val EncType: string|null = null with get, set
 
   /// The HTTP method to submit the form with.
   [<Parameter; ValidateSet("dialog", "get", "post")>]
-  member val Method: string | null = null with get, set
+  member val Method: string|null = null with get, set
 
   /// The name of the form.
   [<Parameter>]

@@ -20,7 +20,7 @@ type NewInputElement() =
   /// A text to display on browsers that do not display images.
   /// Valid for the `image` input type only.
   [<Parameter>]
-  member val Alt: string | null = null with get, set
+  member val Alt: string|null = null with get, set
 
   /// A hint for a user agent's autocomplete feature.
   [<Parameter>]
@@ -28,7 +28,7 @@ type NewInputElement() =
 
   /// Value indicating which camera to use for capture of image or video data.
   [<Parameter; ValidateSet("environment", "user")>]
-  member val Capture: string | null = null with get, set
+  member val Capture: string|null = null with get, set
 
   /// Value indicating whether the checkbox is checked or the radio button is the currently selected one.
   [<Parameter>]
@@ -49,17 +49,17 @@ type NewInputElement() =
   /// The URL that processes the information submitted by the button.
   /// Valid for the `image` and `submit` input types only.
   [<Parameter>]
-  member val FormAction: Uri | null = null with get, set
+  member val FormAction: Uri|null = null with get, set
 
   /// Value indicating how to encode the form data that is submitted.
   /// Valid for the `image` and `submit` input types only.
   [<Parameter; ValidateSet(MediaTypeNames.Application.FormUrlEncoded, MediaTypeNames.Multipart.FormData, MediaTypeNames.Text.Plain)>]
-  member val FormEnctype: string | null = null with get, set
+  member val FormEnctype: string|null = null with get, set
 
   /// The HTTP method used to submit the form.
   /// Valid for the `image` and `submit` input types only.
   [<Parameter; ValidateSet("dialog", "get", "post")>]
-  member val FormMethod: string | null = null with get, set
+  member val FormMethod: string|null = null with get, set
 
   /// Value indicating whether the form is not to be validated when it is submitted.
   /// Valid for the `image` and `submit` input types only.
@@ -106,7 +106,7 @@ type NewInputElement() =
 
   /// The regular expression that the `Value` must match in order for the value to pass constraint validation.
   [<Parameter>]
-  member val Pattern: Regex | null = null with get, set
+  member val Pattern: Regex|null = null with get, set
 
   /// A hint to the user of what can be entered in the control.
   [<Parameter>]
@@ -118,7 +118,7 @@ type NewInputElement() =
 
   /// The action to be performed on a popover element being controlled via the `PopoverTarget` attribute.
   [<Parameter; ValidateSet("hide", "show", "toggle")>]
-  member val PopoverTargetAction: string | null = null with get, set
+  member val PopoverTargetAction: string|null = null with get, set
 
   /// Value indicating whether the user cannot modify the value of the control.
   [<Parameter>]
@@ -135,7 +135,7 @@ type NewInputElement() =
   /// The URL of the image file to display to represent the graphical button.
   /// Valid for the `image` input type only.
   [<Parameter>]
-  member val Src: Uri | null = null with get, set
+  member val Src: Uri|null = null with get, set
 
   /// A number that specifies the granularity that the value must adhere to, or the special value `any`.
   [<Parameter>]
@@ -148,7 +148,7 @@ type NewInputElement() =
     "radio", "range", "reset", "search", "submit", "tel",
     "text", "time", "url", "week"
   )>]
-  member val Type: string | null = null with get, set
+  member val Type: string|null = null with get, set
 
   /// The value of the control.
   [<Parameter>]

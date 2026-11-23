@@ -18,7 +18,7 @@ type NewQueryString() =
 
   /// The initial query string.
   [<Parameter>]
-  member val Value: string | null = null with get, set
+  member val Value: string|null = null with get, set
 
   /// Value indicating whether to include the question mark.
   [<Parameter(ParameterSetName = "AddQuestionMark")>]

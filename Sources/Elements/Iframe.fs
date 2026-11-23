@@ -20,7 +20,7 @@ type NewIframeElement() =
 
   /// Value indicating how the browser should load the frame.
   [<Parameter; ValidateSet("eager", "lazy")>]
-  member val Loading: string | null = null with get, set
+  member val Loading: string|null = null with get, set
 
   /// A targetable name for the embedded browsing context.
   [<Parameter>]
@@ -31,7 +31,7 @@ type NewIframeElement() =
     "no-referrer-when-downgrade", "no-referrer", "origin-when-cross-origin", "origin",
     "same-origin", "strict-origin-when-cross-origin", "strict-origin", "unsafe-url"
   )>]
-  member val ReferrerPolicy: string | null = null with get, set
+  member val ReferrerPolicy: string|null = null with get, set
 
   /// The restrictions applied to the content embedded in the frame.
   [<Parameter>]
@@ -39,7 +39,7 @@ type NewIframeElement() =
 
   /// The URL of the page to embed.
   [<Parameter(Mandatory = true)>]
-  member val Src: Uri | null = null with get, set
+  member val Src: Uri|null = null with get, set
 
   /// The width of the frame in CSS pixels.
   [<Parameter; ValidateRange(ValidateRangeKind.NonNegative)>]

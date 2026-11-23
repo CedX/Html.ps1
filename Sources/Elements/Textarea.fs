@@ -16,7 +16,7 @@ type NewTextareaElement() =
 
   /// Value indicating whether automatic spelling correction and processing of text is enabled.
   [<Parameter; ValidateSet("off", "on")>]
-  member val AutoCorrect: string | null = null with get, set
+  member val AutoCorrect: string|null = null with get, set
 
   /// The visible width of the text control, in average character widths.
   [<Parameter; ValidateRange(ValidateRangeKind.Positive)>]
@@ -64,7 +64,7 @@ type NewTextareaElement() =
 
   /// Value indicating whether the control should wrap the value for form submission.
   [<Parameter; ValidateSet("hard", "soft")>]
-  member val Wrap: string | null = null with get, set
+  member val Wrap: string|null = null with get, set
 
   /// Populates the specified attribute collection with the element attributes.
   override this.RenderAttributes(attributes: Dictionary<string, objnull>) =
