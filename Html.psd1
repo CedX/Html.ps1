@@ -136,7 +136,7 @@
 	)
 
 	RequiredModules = @(
-		@{ ModuleName = "Belin.FSharp"; ModuleVersion = "11.0.101" }
+		@{ ModuleName = "Belin.FSharp"; ModuleVersion = "11.0.102" }
 	)
 
 	PrivateData = @{
